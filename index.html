@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Science Project Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        .slide.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        .slide.previous {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        .card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-button {
+            position: absolute;
+            bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .nav-button:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+        #prevBtn {
+            left: 30px;
+        }
+        #nextBtn {
+            right: 30px;
+        }
+        .slide-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 to-purple-200">
+
+    <!-- Slide 1: Title -->
+    <div id="slide1" class="slide active">
+        <div class="card">
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">Group 3's 🍉 Project Plan</h1>
+            <p class="text-3xl text-pink-500">Our Product Idea: <strong>Lip Balm</strong> 💄</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Team Members -->
+    <div id="slide2" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">Meet the Team! 👋</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+                <div class="p-4">
+                    <p class="text-3xl">🧑‍🔬</p>
+                    <p class="mt-2 text-lg font-medium">Geeda (Leader)</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-3xl">👩‍🔬</p>
+                    <p class="mt-2 text-lg font-medium">Noey</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-3xl">🧑‍🔬</p>
+                    <p class="mt-2 text-lg font-medium">Ploysai</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-3xl">👩‍🔬</p>
+                    <p class="mt-2 text-lg font-medium">Bring</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-3xl">🧑‍🔬</p>
+                    <p class="mt-2 text-lg font-medium">Pien</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Ingredient Research -->
+    <div id="slide3" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">🌿 Ingredient Research</h2>
+            <ul class="text-left space-y-4 text-lg">
+                <li class="flex items-center"><span class="text-2xl mr-4">🥥</span> <strong>Coconut Oil (4 tbsp):</strong> Moisturizes the mouth.</li>
+                <li class="flex items-center"><span class="text-2xl mr-4">🍇</span> <strong>Mulberry (2 tsp):</strong> Helps with lip discoloration.</li>
+                <li class="flex items-center"><span class="text-2xl mr-4">🐝</span> <strong>Wax (2 tbsp):</strong> Makes the lip balm clump.</li>
+                <li class="flex items-center"><span class="text-2xl mr-4">🌰</span> <strong>Shea Butter (2 tbsp):</strong> Helps restore damaged cells.</li>
+                <li class="flex items-center"><span class="text-2xl mr-4">🍊</span> <strong>Orange (3 tsp):</strong> Makes the lip smell good.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 4: Equipment List -->
+    <div id="slide4" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">🔬 Equipment List</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-lg">
+                <p>Mixing bowl (1)</p>
+                <p>Pot (1)</p>
+                <p>Stove (1)</p>
+                <p>Bowl (1)</p>
+                <p>Teaspoon (5)</p>
+                <p>Tablespoon (5)</p>
+                <p>Lip container (5)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Step 1 & 2 -->
+    <div id="slide5" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">Step-by-Step Plan 🧪</h2>
+            <div class="flex items-center justify-around">
+                <div class="text-center">
+                    <p class="text-6xl mb-4">1️⃣</p>
+                    <p class="text-xl">Bring the container to put wax.</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-6xl mb-4">2️⃣</p>
+                    <p class="text-xl">Then pour coconut oil into it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Step 3 & 4 -->
+    <div id="slide6" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">Step-by-Step Plan 🧪</h2>
+            <div class="flex items-center justify-around">
+                <div class="text-center">
+                    <p class="text-6xl mb-4">3️⃣</p>
+                    <p class="text-xl">Add shea butter in the mixture.</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-6xl mb-4">4️⃣</p>
+                    <p class="text-xl">Dissolve the mixture.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Step 5 & 6 -->
+    <div id="slide7" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">Step-by-Step Plan 🧪</h2>
+            <div class="flex items-center justify-around">
+                <div class="text-center">
+                    <p class="text-6xl mb-4">5️⃣</p>
+                    <p class="text-xl">Put the color that we have cut into it.</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-6xl mb-4">6️⃣</p>
+                    <p class="text-xl">Put the smell that we have put into it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 8: Step 7 & 8 -->
+    <div id="slide8" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">Step-by-Step Plan 🧪</h2>
+            <div class="flex items-center justify-around">
+                <div class="text-center">
+                    <p class="text-6xl mb-4">7️⃣</p>
+                    <p class="text-xl">Stir the ingredients together.</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-6xl mb-4">8️⃣</p>
+                    <p class="text-xl">Put the bowl into the container.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Step 9 -->
+    <div id="slide9" class="slide">
+        <div class="card">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">Final Step! 🎉</h2>
+            <div class="text-center">
+                <p class="text-6xl mb-4">9️⃣</p>
+                <p class="text-2xl">Waiting for the lip balm to set.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Thank You -->
+    <div id="slide10" class="slide">
+        <div class="card">
+            <h2 class="text-5xl font-bold text-gray-800 mb-4">Thank You! 🙏</h2>
+            <p class="text-3xl text-gray-600">Any Questions? 🤔</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <button id="prevBtn" class="nav-button">Previous</button>
+    <button id="nextBtn" class="nav-button">Next</button>
+    <div id="slideIndicator" class="slide-indicator">1 / 10</div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideIndicator = document.getElementById('slideIndicator');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'previous');
+                if (i === index) {
+                    slide.classList.add('active');
+                } else if (i < index) {
+                    slide.classList.add('previous');
+                }
+            });
+            slideIndicator.textContent = `${index + 1} / ${totalSlides}`;
+            
+            // Hide/show nav buttons
+            prevBtn.style.display = index === 0 ? 'none' : 'block';
+            nextBtn.style.display = index === totalSlides - 1 ? 'none' : 'block';
+
+            // Change button text
+            if (index === totalSlides - 2) { // Second to last slide
+                nextBtn.textContent = 'Finish';
+            } else {
+                nextBtn.textContent = 'Next';
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextBtn.click();
+            } else if (e.key === 'ArrowLeft') {
+                prevBtn.click();
+            }
+        });
+
+        // Initial setup
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
